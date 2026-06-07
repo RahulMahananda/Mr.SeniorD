@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'self'; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    >
+    <meta name="description" content="Mr. SeniorD teaches JavaScript through visual thinking, browser-safe simulations, and guided engineering notes.">
+    <title>Mr. SeniorD | JavaScript Learning OS</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar" aria-label="Primary">
+        <a class="brand" href="#top" aria-label="Mr. SeniorD home">
+          <span class="brand-mark">SD</span>
+          <span>
+            <strong>MR. SENIORD</strong>
+            <small>Think like a Senior Engineer</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#graph">Graph</a>
+          <a href="#lessons">Lessons</a>
+          <a href="#visualizer">Visualizer</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero section-band" aria-labelledby="hero-title">
+          <div class="hero-bg" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow">JavaScript learning system</p>
+            <h1 id="hero-title">MR. SENIORD</h1>
+            <p class="hero-subtitle">From <code>console.log()</code> to system design thinking.</p>
+            <p class="hero-text">
+              Learn the uploaded Thunder JavaScript notes as connected ideas: why JavaScript exists,
+              how browsers run it, what V8 and Node.js do, how values live in memory, and how senior
+              engineers reason about runtime behavior.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#lessons">Start Learning</a>
+              <a class="button ghost" href="#visualizer">Enter System</a>
+            </div>
+          </div>
+
+          <aside class="mentor-panel" aria-label="Current learning status">
+            <div class="panel-header">
+              <span class="status-dot"></span>
+              <span>Mentor System Online</span>
+            </div>
+            <div class="signal-grid">
+              <div>
+                <strong>3</strong>
+                <span>Lesson maps</span>
+              </div>
+              <div>
+                <strong>2</strong>
+                <span>PDF sources</span>
+              </div>
+              <div>
+                <strong>0</strong>
+                <span>Network calls</span>
+              </div>
+            </div>
+            <p>
+              This first version is local-first: no account, no backend, no remote tracking. Progress
+              is saved only in your browser.
+            </p>
+          </aside>
+        </section>
+
+        <section id="graph" class="section-pad graph-section" aria-labelledby="graph-title">
+          <div class="section-heading">
+            <p class="eyebrow">Knowledge graph</p>
+            <h2 id="graph-title">JavaScript as a connected system</h2>
+            <p>Click a node to get the Mr. SeniorD explanation: what it is, why it exists, internals, real use, and senior mindset.</p>
+          </div>
+          <div class="graph-layout">
+            <div class="graph-canvas" id="graphCanvas" aria-label="Clickable JavaScript knowledge graph"></div>
+            <article class="explain-panel" id="topicPanel" aria-live="polite"></article>
+          </div>
+        </section>
+
+        <section id="lessons" class="section-pad" aria-labelledby="lessons-title">
+          <div class="section-heading">
+            <p class="eyebrow">Uploaded notes transformed</p>
+            <h2 id="lessons-title">Guided JavaScript lessons</h2>
+            <p>The current curriculum is based on the PDFs and images you uploaded. Later, new lessons can be added to the same data structure.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Lesson selector" id="lessonTabs"></div>
+          <div class="lesson-grid" id="lessonGrid"></div>
+        </section>
+
+        <section id="visualizer" class="section-pad tool-section" aria-labelledby="visualizer-title">
+          <div class="section-heading">
+            <p class="eyebrow">Safe simulation</p>
+            <h2 id="visualizer-title">JavaScript execution visualizer</h2>
+            <p>This tool teaches execution flow without using <code>eval</code> or running arbitrary code.</p>
+          </div>
+          <div class="tool-grid">
+            <div class="editor-card">
+              <label for="codeInput">Code</label>
+              <textarea id="codeInput" spellcheck="false">let firstNumber = 10;
+let secondNumber = firstNumber;
+firstNumber = 20;
+console.log(secondNumber);</textarea>
+              <div class="control-row">
+                <button class="button primary" id="runCode" type="button">Run</button>
+                <button class="button ghost" id="stepCode" type="button">Step</button>
+                <button class="button subtle" id="resetCode" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="runtime-board">
+              <div class="runtime-column">
+                <h3>Execution Context</h3>
+                <ol id="executionSteps" class="step-list"></ol>
+              </div>
+              <div class="runtime-column">
+                <h3>Memory</h3>
+                <div id="memoryView" class="memory-view"></div>
+                <h3>Console</h3>
+                <pre id="consoleView" class="console-view" aria-live="polite"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="event-loop" class="section-pad tool-section" aria-labelledby="event-title">
+          <div class="section-heading">
+            <p class="eyebrow">Runtime internals</p>
+            <h2 id="event-title">Event loop simulator</h2>
+            <p>See why Promise callbacks run before timer callbacks after the call stack becomes empty.</p>
+          </div>
+          <div class="event-shell">
+            <div class="control-row">
+              <button class="button primary" id="eventRun" type="button">Run</button>
+              <button class="button ghost" id="eventStep" type="button">Step forward</button>
+              <button class="button subtle" id="eventReset" type="button">Reset</button>
+            </div>
+            <div class="event-grid" id="eventGrid"></div>
+            <p class="event-note" id="eventNote" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section id="pipelines" class="section-pad pipelines" aria-labelledby="pipeline-title">
+          <div class="section-heading">
+            <p class="eyebrow">Under the hood</p>
+            <h2 id="pipeline-title">Browser, V8, and Node.js explorers</h2>
+          </div>
+          <div class="pipeline-grid">
+            <article class="pipeline-card">
+              <h3>V8 Engine Pipeline</h3>
+              <div class="pipeline" data-pipeline="v8"></div>
+            </article>
+            <article class="pipeline-card">
+              <h3>Browser Rendering Pipeline</h3>
+              <div class="pipeline" data-pipeline="browser"></div>
+            </article>
+            <article class="pipeline-card">
+              <h3>Node.js Runtime</h3>
+              <div class="pipeline" data-pipeline="node"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="roadmap" class="section-pad" aria-labelledby="roadmap-title">
+          <div class="section-heading">
+            <p class="eyebrow">Local progress</p>
+            <h2 id="roadmap-title">Learning roadmap</h2>
+            <p>Mark progress as you learn. It is stored only in this browser with localStorage.</p>
+          </div>
+          <div class="roadmap" id="roadmapList"></div>
+        </section>
+
+        <section id="sources" class="section-pad sources" aria-labelledby="sources-title">
+          <div class="section-heading">
+            <p class="eyebrow">Source library</p>
+            <h2 id="sources-title">Uploaded files used for this version</h2>
+            <p>Open the original files when you want to compare the teaching system with the raw notes.</p>
+          </div>
+          <div class="source-grid" id="sourceGrid"></div>
+        </section>
+
+        <section class="section-pad security" aria-labelledby="security-title">
+          <div class="section-heading">
+            <p class="eyebrow">Security posture</p>
+            <h2 id="security-title">Browser-safe by design</h2>
+          </div>
+          <div class="security-grid">
+            <div><strong>No backend</strong><span>No accounts, server storage, or secret keys.</span></div>
+            <div><strong>No arbitrary execution</strong><span>The code visualizer simulates a small safe subset instead of running user code.</span></div>
+            <div><strong>Strict browser policy</strong><span>A Content Security Policy blocks remote scripts, forms, embeds from other sites, and network calls.</span></div>
+            <div><strong>Local progress</strong><span>Roadmap state stays inside browser localStorage.</span></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
